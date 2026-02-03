@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #panel-color {
+            height: 200px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Evento OnChange</h1>
+    <label for="lista-colores">Seleccione Color</label>
+    <select name="" onchange="cambiaColor()" id="lista-colores">
+        <option value="azul">azul</option>
+        <option value="rojo">Rojo</option>
+        <option value="amarillo">Amarillo</option>
+    </select>
+
+    <label for="nombre">Nombre:</label>
+    <input type="text" onblur="cambiaMayuscula()" name="nombre" id="nombre">
+
+    <label for="apellidos">Apellidos:</label>
+    <input type="text" onblur="cambiaMayuscula()" name="apellidos" id="apellidos">
+
+    <div id="panel-color">
+        
+    </div>
+    <script>
+          
+           function cambiaMayuscula(){
+           let nombre=document.getElementById("nombre").value;
+           nombreMayusculas = nombre.toUpperCase();
+           document.getElementById("nombre").value = nombreMayusculas; 
+           
+        }
+        function cambiaColor(){
+            let panel = document.getElementById("panel-color");
+            let colorSeleccionado = document.getElementById("lista-colores").value;
+
+            if (colorSeleccionado=="azul") {
+                panel.style.background = "blue"
+            }
+            if (colorSeleccionado=="rojo") {
+                panel.style.background = "red"
+            }
+            if (colorSeleccionado=="amarillo") {
+                panel.style.background = "yellow"
+            }
+        }
+    </script>
+</body>
+</html>
